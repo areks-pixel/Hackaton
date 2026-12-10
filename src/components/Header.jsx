@@ -1,36 +1,47 @@
-import { ShieldAlert, Server } from 'lucide-react'
-
 export default function Header() {
   return (
-    <header className="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-center gap-3.5">
-          <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/10 border border-emerald-500/30 flex items-center justify-center shadow-lg shadow-emerald-950/40">
-            <ShieldAlert className="h-6 w-6 text-emerald-400" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Traxión ChurnGuard
-              </h1>
-              <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-                Eje: Clientes en Riesgo
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Customer Success &amp; Operaciones · Inteligencia Preventiva de Retención
-            </p>
-          </div>
+    <header className="h-14 border-b border-[#27272A] border-t-2 border-t-[#F5821F] bg-[#0C0C0E]/95 backdrop-blur-sm sticky top-0 z-20">
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          {/* Logotipo geométrico minimalista Grupo Traxión */}
+          <svg
+            width="22"
+            height="18"
+            viewBox="0 0 22 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path
+              d="M2 16L8.5 2H12.5L6 16H2Z"
+              fill="#F5821F"
+            />
+            <path
+              d="M10.5 16L17 2H20.5L14 16H10.5Z"
+              fill="#9AD7E4"
+            />
+          </svg>
+
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-wider uppercase truncate"
+          >
+            <span className="text-zinc-100 font-bold">TRAXIÓN</span>
+            <span className="text-zinc-600">/</span>
+            <span className="text-zinc-300 font-medium">CHURNGUARD</span>
+            <span className="hidden sm:inline text-zinc-600">/</span>
+            <span className="hidden sm:inline text-[#9AD7E4]/80">RETENCIÓN B2B</span>
+          </nav>
         </div>
 
-        <div className="flex items-center gap-2.5 self-start sm:self-auto px-3.5 py-2 rounded-full bg-slate-950/80 border border-emerald-500/30 shadow-inner">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+        <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#141417] border border-[#27272A] shrink-0">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-60" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#38BDF8]" />
           </span>
-          <Server className="h-3.5 w-3.5 text-emerald-400" />
-          <span className="text-xs font-medium text-emerald-300">
-            Conectado a AWS EC2 + n8n AI Engine
+          <span className="font-mono text-[11px] text-[#9AD7E4] tracking-tight">
+            AWS EC2 · n8n Active
           </span>
         </div>
       </div>

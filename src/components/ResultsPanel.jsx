@@ -4,54 +4,65 @@ import {
   CheckCircle2,
   ClipboardCopy,
   Check,
-  ShieldAlert,
   Activity,
   Cpu,
-  ListChecks,
-  FileCheck2,
+  Terminal,
+  Monitor,
+  Shield,
+  Server,
+  ArrowRight,
 } from 'lucide-react'
 
 function getRiskTheme(nivel = '') {
   const normalized = nivel.toLowerCase()
-  if (normalized.includes('crític') || normalized.includes('critic') || normalized.includes('alto')) {
+  if (
+    normalized.includes('crític') ||
+    normalized.includes('critic') ||
+    normalized.includes('alto')
+  ) {
     return {
-      badge: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
-      bar: 'from-rose-500 to-red-400',
-      text: 'text-rose-400',
-      glow: 'shadow-rose-950/40',
+      badge: 'bg-[#EF4444]/10 text-[#EF4444] border-[#EF4444]/30',
+      blockActive: 'bg-[#EF4444]',
+      text: 'text-[#EF4444]',
+      dot: 'bg-[#EF4444]',
     }
   }
   if (normalized.includes('medio')) {
     return {
-      badge: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-      bar: 'from-amber-500 to-yellow-400',
-      text: 'text-amber-400',
-      glow: 'shadow-amber-950/40',
+      badge: 'bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/30',
+      blockActive: 'bg-[#F59E0B]',
+      text: 'text-[#F59E0B]',
+      dot: 'bg-[#F59E0B]',
     }
   }
   return {
-    badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
-    bar: 'from-emerald-500 to-cyan-400',
-    text: 'text-emerald-400',
-    glow: 'shadow-emerald-950/40',
+    badge: 'bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30',
+    blockActive: 'bg-[#10B981]',
+    text: 'text-[#10B981]',
+    dot: 'bg-[#10B981]',
   }
 }
 
-export default function ResultsPanel({ result, isLoading, isFallback, clientName }) {
+export default function ResultsPanel({
+  result,
+  isLoading,
+  isFallback,
+  clientName,
+}) {
   const [copied, setCopied] = useState(false)
 
   if (isLoading) {
     return (
-      <section className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/30 flex flex-col items-center justify-center min-h-[420px] gap-4">
-        <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center animate-pulse">
-          <Activity className="h-6 w-6 text-emerald-400 animate-spin" />
+      <section className="bg-[#141417] border border-[#27272A] rounded-xl p-8 flex flex-col items-center justify-center min-h-[460px] gap-3">
+        <div className="h-10 w-10 rounded-lg bg-[#1A1A1F] border border-[#27272A] flex items-center justify-center">
+          <Activity className="h-5 w-5 text-[#F5821F] animate-pulse" />
         </div>
         <div className="text-center">
-          <h3 className="text-base font-semibold text-white">
-            Procesando análisis en n8n AI Engine...
+          <h3 className="text-sm font-semibold text-zinc-100">
+            Evaluando telemetría en n8n AI Engine...
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
-            Evaluando puntualidad, tendencia de NPS, quejas y ventana contractual.
+          <p className="font-mono text-xs text-zinc-500 mt-1">
+            Calculando SLA, delta NPS y ventana contractual
           </p>
         </div>
       </section>
@@ -59,30 +70,69 @@ export default function ResultsPanel({ result, isLoading, isFallback, clientName
   }
 
   if (!result) {
+    const pipelineSteps = [
+      { icon: Monitor, label: 'Frontend React', sub: 'Telemetría B2B' },
+      { icon: Shield, label: 'Cloudflare HTTPS', sub: 'Túnel Seguro' },
+      { icon: Server, label: 'AWS EC2 n8n', sub: 'Orquestador' },
+      { icon: Cpu, label: 'Groq LLM', sub: 'Motor de Riesgo' },
+    ]
+
     return (
-      <section className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center min-h-[420px] text-center">
-        <div className="h-14 w-14 rounded-2xl bg-slate-800/70 border border-slate-700/80 flex items-center justify-center mb-4">
-          <ShieldAlert className="h-7 w-7 text-slate-400" />
+      <section className="bg-[#141417] border border-[#27272A] rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center min-h-[460px] text-center">
+        <div className="h-11 w-11 rounded-lg bg-[#1A1A1F] border border-[#27272A] flex items-center justify-center mb-3.5">
+          <Terminal className="h-5 w-5 text-[#9AD7E4]" />
         </div>
-        <h3 className="text-base font-semibold text-slate-200">
-          Listo para evaluar riesgo de abandono
+        <h3 className="text-sm font-semibold text-zinc-200">
+          Esperando parámetros de evaluación
         </h3>
-        <p className="text-xs sm:text-sm text-slate-400 max-w-md mt-1.5">
-          Selecciona un escenario de prueba o captura los indicadores del cliente y haz clic en{' '}
-          <span className="text-emerald-400 font-medium">Analizar Riesgo con IA</span>.
+        <p className="text-xs text-zinc-500 max-w-sm mt-1.5 leading-relaxed">
+          Selecciona un escenario en la barra superior o captura los indicadores
+          operativos y presiona{' '}
+          <span className="text-[#F5821F] font-medium">Analizar Riesgo con IA</span>.
         </p>
+
+        {/* Vista previa sutil de arquitectura en tiempo real */}
+        <div className="w-full max-w-xl mt-8 pt-6 border-t border-[#27272A]">
+          <span className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-3.5">
+            ARQUITECTURA DE TELEMETRÍA EN TIEMPO REAL
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {pipelineSteps.map((step, idx) => {
+              const Icon = step.icon
+              return (
+                <div key={step.label} className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#0C0C0E] border border-[#27272A] hover:border-[#3D3D3D] transition-colors text-left">
+                    <Icon className="h-3.5 w-3.5 text-[#9AD7E4] shrink-0" />
+                    <div>
+                      <div className="font-mono text-[10px] font-semibold text-zinc-200 leading-none">
+                        {step.label}
+                      </div>
+                      <div className="font-mono text-[9px] text-zinc-500 mt-0.5 leading-none">
+                        {step.sub}
+                      </div>
+                    </div>
+                  </div>
+                  {idx < pipelineSteps.length - 1 && (
+                    <ArrowRight className="h-3 w-3 text-zinc-600 shrink-0 hidden sm:block" />
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
       </section>
     )
   }
 
   const theme = getRiskTheme(result.nivel_riesgo)
   const score = Math.max(0, Math.min(100, Number(result.score_riesgo) || 0))
+  const filledBlocks = Math.round(score / 10)
   const missingData = result.datos_faltantes || []
   const actionPlan = result.plan_accion || []
 
   const handleCopySummary = async () => {
     const lines = [
-      `TRAXIÓN CHURNGUARD - RESUMEN EJECUTIVO`,
+      `TRAXIÓN CHURNGUARD - REPORTE EJECUTIVO`,
       `Cliente: ${clientName || 'No especificado'}`,
       `Nivel de Riesgo: ${result.nivel_riesgo} (Score: ${score}/100)`,
       `Señal Principal: ${result.senal_principal}`,
@@ -94,7 +144,8 @@ export default function ResultsPanel({ result, isLoading, isFallback, clientName
       ``,
       `Plan de Acción Preventivo:`,
       ...actionPlan.map((item, idx) => {
-        const accion = item.accion || item.accion_preventiva || 'Acción preventiva'
+        const accion =
+          item.accion || item.accion_preventiva || 'Acción preventiva'
         const resp = item.responsable || 'Por asignar'
         const plazo = item.plazo_dias ?? item.plazo ?? '-'
         return `${idx + 1}. ${accion} | Resp: ${resp} | Plazo: ${plazo} días`
@@ -111,41 +162,39 @@ export default function ResultsPanel({ result, isLoading, isFallback, clientName
   }
 
   return (
-    <section className="space-y-5">
-      {/* Tarjeta principal de Riesgo y Score */}
-      <div
-        className={`bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl ${theme.glow}`}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <section className="space-y-4">
+      {/* Reporte Principal: Nivel de Riesgo + Score 10 bloques */}
+      <div className="bg-[#141417] border border-[#27272A] rounded-xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#27272A]">
           <div>
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
-              Diagnóstico de Retención
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#9AD7E4]">
+              DIAGNÓSTICO DE RETENCIÓN
             </span>
-            <h2 className="text-lg sm:text-xl font-bold text-white mt-0.5">
+            <h2 className="text-lg font-bold text-zinc-100 mt-0.5">
               {clientName || 'Cliente Evaluado'}
             </h2>
           </div>
 
           <div className="flex items-center gap-2">
             {isFallback && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
-                <Cpu className="h-3 w-3 text-cyan-400" />
+              <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md font-mono text-[11px] bg-[#18181B] text-zinc-400 border border-zinc-800">
+                <Cpu className="h-3 w-3 text-zinc-400" />
                 Modo Respaldo Local
               </span>
             )}
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#18181B] hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="h-3.5 w-3.5 text-[#10B981]" />
                   Copiado
                 </>
               ) : (
                 <>
-                  <ClipboardCopy className="h-3.5 w-3.5 text-slate-400" />
+                  <ClipboardCopy className="h-3.5 w-3.5 text-zinc-400" />
                   Copiar resumen ejecutivo
                 </>
               )}
@@ -153,73 +202,86 @@ export default function ResultsPanel({ result, isLoading, isFallback, clientName
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-          <div className="sm:col-span-5 flex flex-col items-start">
-            <span className="text-xs text-slate-400 mb-1.5">Nivel de Riesgo</span>
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 pt-5 items-center">
+          <div className="sm:col-span-5">
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-2">
+              Nivel de Riesgo
+            </span>
             <div
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-lg sm:text-xl font-bold tracking-tight ${theme.badge}`}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-base font-bold tracking-tight ${theme.badge}`}
             >
-              <ShieldAlert className="h-5 w-5" />
+              <span className={`h-2 w-2 rounded-full ${theme.dot}`} />
               {result.nivel_riesgo}
             </div>
           </div>
 
           <div className="sm:col-span-7">
-            <div className="flex items-end justify-between mb-2">
-              <span className="text-xs text-slate-400">Score de Riesgo (0 - 100)</span>
-              <span className={`text-2xl font-bold tabular-nums ${theme.text}`}>
+            <div className="flex items-baseline justify-between mb-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                Score de Riesgo
+              </span>
+              <span
+                className={`font-mono tabular-nums text-xl font-bold ${theme.text}`}
+              >
                 {score}
-                <span className="text-xs font-normal text-slate-500 ml-0.5">/100</span>
+                <span className="text-xs font-normal text-zinc-500">/100</span>
               </span>
             </div>
-            <div className="h-3 w-full rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
-              <div
-                className={`h-full rounded-full bg-gradient-to-r ${theme.bar} transition-all duration-500`}
-                style={{ width: `${score}%` }}
-              />
+
+            {/* Barra segmentada de precisión (10 bloques) */}
+            <div
+              className="grid grid-cols-10 gap-1.5"
+              role="progressbar"
+              aria-valuenow={score}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              {Array.from({ length: 10 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-2.5 rounded-xs transition-colors ${
+                    i < filledBlocks
+                      ? theme.blockActive
+                      : 'bg-[#18181B] border border-zinc-800/80'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
       </div>
 
       {/* Señal principal detectada */}
-      <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 shadow-lg shadow-black/20">
-        <div className="flex items-start gap-3">
-          <div className="h-9 w-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shrink-0 mt-0.5">
-            <Activity className="h-4 w-4 text-cyan-400" />
-          </div>
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
-              Señal principal detectada
-            </h3>
-            <p className="text-sm sm:text-base text-slate-100 mt-1 leading-relaxed">
-              {result.senal_principal}
-            </p>
-          </div>
-        </div>
+      <div className="bg-[#141417] border border-[#27272A] rounded-xl p-5">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[#9AD7E4]">
+          SEÑAL PRINCIPAL DETECTADA
+        </span>
+        <p className="text-sm text-zinc-200 mt-1.5 leading-relaxed">
+          {result.senal_principal}
+        </p>
       </div>
 
       {/* Validación de datos faltantes */}
       {missingData.length === 0 ? (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 flex items-center gap-3">
-          <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-              Validación de datos faltantes
-            </h4>
-            <p className="text-sm text-emerald-100 mt-0.5">
+        <div className="bg-[#111113] border border-[#10B981]/30 rounded-xl px-4 py-3 flex items-center gap-3">
+          <CheckCircle2 className="h-4 w-4 text-[#10B981] shrink-0" />
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#10B981] font-semibold">
+              Validación:
+            </span>
+            <span className="text-xs text-zinc-300">
               Expediente operativo completo
-            </p>
+            </span>
           </div>
         </div>
       ) : (
-        <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
-          <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+        <div className="bg-[#111113] border border-[#F59E0B]/30 rounded-xl p-4 flex items-start gap-3">
+          <AlertTriangle className="h-4 w-4 text-[#F59E0B] shrink-0 mt-0.5" />
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B] font-semibold">
               Validación de datos faltantes
-            </h4>
-            <ul className="mt-1.5 space-y-1 text-sm text-amber-100 list-disc list-inside">
+            </span>
+            <ul className="mt-1 space-y-1 text-xs text-zinc-300 list-disc list-inside">
               {missingData.map((item, index) => (
                 <li key={index}>{item}</li>
               ))}
@@ -228,42 +290,54 @@ export default function ResultsPanel({ result, isLoading, isFallback, clientName
         </div>
       )}
 
-      {/* Tabla de Plan de Acción */}
-      <div className="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
-        <div className="px-5 py-4 border-b border-slate-800 flex items-center gap-2">
-          <ListChecks className="h-4 w-4 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-white">Plan de Acción Preventivo</h3>
+      {/* Plan de Acción Preventivo */}
+      <div className="bg-[#141417] border border-[#27272A] rounded-xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#27272A] flex items-center justify-between">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#9AD7E4] font-semibold">
+            Plan de Acción Preventivo
+          </span>
+          <span className="font-mono tabular-nums text-[11px] text-zinc-500">
+            {actionPlan.length} {actionPlan.length === 1 ? 'acción' : 'acciones'}
+          </span>
         </div>
+
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 bg-slate-950/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th className="py-3 px-5">Acción Preventiva</th>
-                <th className="py-3 px-4">Responsable</th>
-                <th className="py-3 px-5 text-right">Plazo (en días)</th>
+              <tr className="border-b border-zinc-800/80 bg-[#09090B]/60 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                <th className="py-2.5 px-5 font-medium">Acción Preventiva</th>
+                <th className="py-2.5 px-4 font-medium">Responsable</th>
+                <th className="py-2.5 px-5 font-medium text-right">Plazo</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-sm">
+            <tbody className="divide-y divide-zinc-800/80 text-sm">
               {actionPlan.length === 0 ? (
                 <tr>
-                  <td colSpan={3} className="py-6 px-5 text-center text-slate-500">
-                    <FileCheck2 className="h-5 w-5 mx-auto mb-1.5 opacity-60" />
+                  <td
+                    colSpan={3}
+                    className="py-6 px-5 text-center text-xs text-zinc-500"
+                  >
                     Sin acciones registradas.
                   </td>
                 </tr>
               ) : (
                 actionPlan.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3.5 px-5 text-slate-200">
-                      {item.accion || item.accion_preventiva || 'Acción preventiva'}
+                  <tr
+                    key={idx}
+                    className="hover:bg-[#18181B]/60 transition-colors"
+                  >
+                    <td className="py-3.5 px-5 text-xs sm:text-sm text-zinc-200 leading-snug">
+                      {item.accion ||
+                        item.accion_preventiva ||
+                        'Acción preventiva'}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300 whitespace-nowrap">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#18181B] border border-zinc-800 font-mono text-[10px] uppercase tracking-wider text-zinc-300">
                         {item.responsable || 'Por asignar'}
                       </span>
                     </td>
-                    <td className="py-3.5 px-5 text-right font-semibold tabular-nums text-emerald-400 whitespace-nowrap">
-                      {item.plazo_dias ?? item.plazo ?? '-'} días
+                    <td className="py-3.5 px-5 text-right font-mono tabular-nums text-xs font-semibold text-zinc-200 whitespace-nowrap">
+                      {item.plazo_dias ?? item.plazo ?? '-'}d
                     </td>
                   </tr>
                 ))
