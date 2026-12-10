@@ -2,10 +2,13 @@ import { useState } from 'react'
 import Header from './components/Header'
 import EvaluationForm from './components/EvaluationForm'
 import { EMPTY_FORM, TEST_SCENARIOS } from './data/scenarios'
+import { evaluateClientRisk } from './services/churnApi'
 
 export default function App() {
   const [form, setForm] = useState(TEST_SCENARIOS[0].data)
   const [isLoading, setIsLoading] = useState(false)
+  const [result, setResult] = useState(null)
+  const [isFallback, setIsFallback] = useState(false)
 
   const handleChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -17,12 +20,20 @@ export default function App() {
 
   const handleReset = () => {
     setForm({ ...EMPTY_FORM })
+    setResult(null)
+    setIsFallback(false)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setIsLoading(true)
-    setTimeout(() => setIsLoading(false), 600)
+    try {
+      const response = await evaluateClientRisk(form)
+      setResult(response.data)
+      setIsFallback(response.isFallback)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
