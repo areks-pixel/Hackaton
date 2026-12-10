@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import EvaluationForm from './components/EvaluationForm'
+import ResultsPanel from './components/ResultsPanel'
 import { EMPTY_FORM, TEST_SCENARIOS } from './data/scenarios'
 import { evaluateClientRisk } from './services/churnApi'
 
@@ -52,9 +53,12 @@ export default function App() {
             />
           </div>
           <div className="lg:col-span-7">
-            <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">
-              Panel de resultados ejecutivos listo para conectar en el siguiente módulo.
-            </div>
+            <ResultsPanel
+              result={result}
+              isLoading={isLoading}
+              isFallback={isFallback}
+              clientName={form.cliente}
+            />
           </div>
         </div>
       </main>
